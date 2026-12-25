@@ -1,0 +1,14 @@
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment & secrets (for later API integration)
+.env
+.env.*
+mobile/env.dev.json
+mobile/env.prod.json
+
+# Editor junk
+*.swp
+
+secrets.md
