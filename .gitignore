@@ -1,0 +1,24 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+*.iml
+
+# Environment & secrets
+.env
+.env.*
+secrets.md
+**/env.dev.json
+**/env.prod.json
+
+# Flutter / Dart / FVM build artifacts inside any project
+**/.fvm/
+**/.dart_tool/
+**/build/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/android/.gradle/
+**/android/local.properties
+**/ios/Pods/
+**/ios/.symlinks/
