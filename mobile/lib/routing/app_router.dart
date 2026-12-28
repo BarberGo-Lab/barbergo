@@ -1,3 +1,4 @@
+import 'package:flutter/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../core/config/app_config.dart';
@@ -51,13 +52,13 @@ import '../features/customer_profile/settings_screen.dart';
 import '../features/customer_profile/support_help_screen.dart';
 import '../features/customer_profile/wallet_payments_screen.dart';
 import '../features/onboarding_auth/complete_profile_screen.dart';
-import '../features/onboarding_auth/forgot_password_screen.dart';
+import '../features/auth/presentation/ui/forgot_password_screen.dart';
 import '../features/onboarding_auth/location_permission_screen.dart';
-import '../features/onboarding_auth/login_screen.dart';
+import '../features/auth/presentation/ui/login_screen.dart';
 import '../features/onboarding_auth/onboarding_screen.dart';
-import '../features/onboarding_auth/otp_verification_screen.dart';
-import '../features/onboarding_auth/register_screen.dart';
-import '../features/onboarding_auth/reset_password_screen.dart';
+import '../features/auth/presentation/ui/otp_verification_screen.dart';
+import '../features/auth/presentation/ui/register_screen.dart';
+import '../features/auth/presentation/ui/reset_password_screen.dart';
 import '../features/onboarding_auth/role_selection_screen.dart';
 import '../features/onboarding_auth/splash_screen.dart';
 import '../features/shared_states/force_update_screen.dart';

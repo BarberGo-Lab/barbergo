@@ -1,11 +1,15 @@
+
 import 'dart:async';
 
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../core/config/app_config.dart';
 import '../../core/state/app_store_scope.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/widgets/mock_artwork.dart';
+import '../../features/auth/presentation/bloc/auth_bloc.dart';
+import '../../features/auth/presentation/bloc/auth_state.dart';
 import '../../routing/app_routes.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -21,12 +25,18 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+
     _timer = Timer(const Duration(milliseconds: 1800), () {
       if (!mounted) return;
+
+      final authState = context.read<AuthBloc>().state;
       final store = AppStoreScope.read(context);
-      final String target = store.isLoggedIn
-          ? AppRoutes.homeRouteForRole(store.currentRole)
-          : AppRoutes.onboarding;
+
+      final String target =
+          authState.status == AuthStatus.authenticated
+              ? AppRoutes.homeRouteForRole(store.currentRole)
+              : AppRoutes.onboarding;
+
       Navigator.of(context).pushReplacementNamed(target);
     });
   }
@@ -49,7 +59,10 @@ class _SplashScreenState extends State<SplashScreen> {
                 gradient: RadialGradient(
                   center: Alignment(0, -0.25),
                   radius: 1.0,
-                  colors: <Color>[Color(0xFF2D2418), AppColors.charcoal],
+                  colors: <Color>[
+                    Color(0xFF2D2418),
+                    AppColors.charcoal,
+                  ],
                 ),
               ),
             ),
@@ -62,7 +75,10 @@ class _SplashScreenState extends State<SplashScreen> {
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: <Widget>[
                     const Spacer(),
-                    const BarberBrandLogo(size: 102, showWordmark: true),
+                    const BarberBrandLogo(
+                      size: 102,
+                      showWordmark: true,
+                    ),
                     const SizedBox(height: 12),
                     const Text(
                       AppConfig.appTagline,
@@ -79,7 +95,9 @@ class _SplashScreenState extends State<SplashScreen> {
                       height: 28,
                       child: CircularProgressIndicator(
                         strokeWidth: 2.5,
-                        valueColor: AlwaysStoppedAnimation<Color>(AppColors.gold),
+                        valueColor: AlwaysStoppedAnimation<Color>(
+                          AppColors.gold,
+                        ),
                       ),
                     ),
                     const SizedBox(height: 14),

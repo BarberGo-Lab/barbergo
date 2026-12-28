@@ -12,3 +12,11 @@ mobile/env.prod.json
 *.swp
 
 secrets.md
+# IDE
+.idea/
+.vscode/
+mobile/.vscode/
+
+# Flutter generated files
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
